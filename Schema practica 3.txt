@@ -1,0 +1,36 @@
+CREATE DATABASE bdRutasAStar;
+GO
+USE bdRutasAStar;
+GO
+
+CREATE TABLE ciudades (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    latitud FLOAT NOT NULL,
+    longitud FLOAT NOT NULL
+);
+
+CREATE TABLE vuelos (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    origen_id INT FOREIGN KEY REFERENCES ciudades(id),
+    destino_id INT FOREIGN KEY REFERENCES ciudades(id),
+    distancia_km FLOAT NOT NULL
+);
+
+-- Insertar ciudades (Mismos datos, sintaxis SQL Server)
+INSERT INTO ciudades (nombre, latitud, longitud) VALUES 
+('Tampico', 22.2159, -97.8594),
+('Poza Rica', 20.5333, -97.4500),
+('Ciudad de México', 19.4326, -99.1332),
+('Monterrey', 25.6866, -100.3161),
+('Guadalajara', 20.6597, -103.3496),
+('Cancún', 21.1619, -86.8515),
+('Tijuana', 32.5149, -117.0382);
+
+-- Insertar vuelos de prueba (Ajusta las distancias calculadas previamente)
+INSERT INTO vuelos (origen_id, destino_id, distancia_km) VALUES 
+(1, 3, 342.5), (3, 1, 342.5), -- Tampico <-> CDMX
+(1, 4, 448.2), (4, 1, 448.2), -- Tampico <-> Monterrey
+(1, 2, 192.1), (2, 1, 192.1), -- Tampico <-> Poza Rica
+(2, 3, 215.3), (3, 2, 215.3), -- Poza Rica <-> CDMX
+(3, 5, 461.4), (5, 3, 461.4); -- CDMX <-> Guadalajara
